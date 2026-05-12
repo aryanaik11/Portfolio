@@ -44,7 +44,7 @@ const Projects = () => {
     // Optionally fetch from backend if available
     const fetchProjects = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/projects');
+        const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000/api'}/projects`);
         if (res.data && res.data.length > 0) {
           setProjects(res.data);
         }

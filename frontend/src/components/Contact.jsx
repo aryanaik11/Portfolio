@@ -16,7 +16,7 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      await axios.post('http://localhost:5000/api/messages', formData);
+      await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000/api'}/messages`, formData);
       toast.success('Message sent successfully!');
       setFormData({ name: '', email: '', subject: '', message: '' });
     } catch {
